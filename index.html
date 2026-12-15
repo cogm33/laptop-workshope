@@ -1,0 +1,2092 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0A0A0C" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ورشة اللابتوبات" />
+  <title>إدارة تجهيز اللابتوبات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0A0A0C;
+      --surface: #141418;
+      --surface-2: #1E1E24;
+      --surface-3: #282830;
+      --accent: #F59E0B;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --accent-text: #FBBF24;
+      --emerald: #10B981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --violet: #A78BFA;
+      --violet-soft: rgba(167, 139, 250, 0.14);
+      --text: #FAFAFA;
+      --text-2: #A1A1AA;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    body.light-mode {
+      --bg: #F3F4F6;
+      --surface: #FFFFFF;
+      --surface-2: #F9FAFB;
+      --surface-3: #E5E7EB;
+      --accent: #0F766E;
+      --accent-soft: rgba(15, 118, 110, 0.10);
+      --accent-text: #0F766E;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --rose: #E11D48;
+      --rose-soft: rgba(225, 29, 72, 0.10);
+      --violet: #7C3AED;
+      --violet-soft: rgba(124, 58, 237, 0.10);
+      --text: #111827;
+      --text-2: #6B7280;
+      --border: rgba(0, 0, 0, 0.07);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-toggle {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .offline-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .container {
+      padding: 16px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Hero Card (Fintech Wallet Style) */
+    .hero-card {
+      background: linear-gradient(135deg, #1C1917 0%, #292524 55%, #451A03 100%);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      color: #FAFAFA;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    body.light-mode .hero-card {
+      background: linear-gradient(135deg, #0F766E 0%, #115E59 60%, #134E4A 100%);
+      border: none;
+      color: #FFFFFF;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      font-weight: 600;
+    }
+
+    .hero-main-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 2px 0 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 10px;
+      border-radius: 14px;
+    }
+
+    .hero-stat-item {
+      text-align: center;
+    }
+
+    .hero-stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .hero-stat-lbl {
+      font-size: 0.72rem;
+      opacity: 0.78;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin: 0;
+    }
+
+    .muted {
+      color: var(--text-2);
+      font-size: 0.82rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mini-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .mini-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .mini-lbl {
+      font-size: 0.72rem;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+
+    /* Quick Action Tiles */
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .action-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: right;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+
+    .action-tile:active {
+      transform: scale(0.98);
+    }
+
+    .action-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 13px;
+      padding: 10px 15px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #0A0A0C;
+    }
+
+    body.light-mode .btn-accent {
+      color: #FFFFFF;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #052E16;
+    }
+
+    body.light-mode .btn-emerald {
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #052E16;
+    }
+
+    .btn-rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 10px;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Badges & Progress */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .pill-accent { background: var(--accent-soft); color: var(--accent-text); }
+    .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-rose { background: var(--rose-soft); color: var(--rose); }
+    .pill-violet { background: var(--violet-soft); color: var(--violet); }
+    .pill-neutral { background: var(--surface-3); color: var(--text-2); }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Form Controls */
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 13px;
+      font-size: 0.9rem;
+      margin-top: 4px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--text-2);
+      font-weight: 700;
+    }
+
+    /* Floating Bottom Nav */
+    .nav-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      max-width: 652px;
+      margin: 0 auto;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 30;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 7px 4px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .nav-icon {
+      font-size: 1.15rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0A0A0C;
+      border-color: var(--accent);
+    }
+
+    body.light-mode .tab-btn.active {
+      color: #FFFFFF;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 18px 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+
+    /* Photos */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .photo-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 1 / 1;
+      background: var(--surface-2);
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-del {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: rgba(244, 63, 94, 0.92);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: var(--accent);
+    }
+
+    .device-code-tag {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 100;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap">
+    <span class="brand-dot"></span>
+    <h1 id="headerTitle">متابعة الورشة</h1>
+  </div>
+  <div class="header-actions">
+    <span class="offline-pill">أوفلاين</span>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="تبديل المظهر الفاتح/الداكن">☀️</button>
+  </div>
+</header>
+
+<div id="toast" class="toast"></div>
+<main id="app" class="container"></main>
+
+<nav class="nav-bar">
+  <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+    <span class="nav-icon">⚡</span><span>الرئيسية</span>
+  </button>
+  <button class="nav-btn" data-tab="customers" onclick="switchTab('customers')">
+    <span class="nav-icon">👤</span><span>العملاء</span>
+  </button>
+  <button class="nav-btn" data-tab="devices" onclick="switchTab('devices')">
+    <span class="nav-icon">💻</span><span>الأجهزة</span>
+  </button>
+  <button class="nav-btn" data-tab="vendors" onclick="switchTab('vendors')">
+    <span class="nav-icon">🛠️</span><span>المحلات</span>
+  </button>
+</nav>
+
+<div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+// ================= Theme Toggle =================
+function initTheme() {
+  const saved = localStorage.getItem('workshop_theme');
+  if (saved === 'light') {
+    document.body.classList.add('light-mode');
+    document.getElementById('themeBtn').textContent = '🌙';
+  }
+}
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light-mode');
+  localStorage.setItem('workshop_theme', isLight ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+}
+
+// ================= IndexedDB Setup =================
+const DB_NAME = 'LaptopWorkshopDB_v1';
+const DB_VERSION = 1;
+const STORES = [
+  'customers', 'batches', 'vendors', 'devices',
+  'expenses', 'payments', 'inventory', 'deviceInventory', 'deliveries'
+];
+
+let db;
+let state = {
+  tab: 'dashboard',
+  selectedCustomerId: null,
+  customerSubTab: 'batches',
+  selectedBatchId: null,
+  selectedDeviceId: null,
+  deviceFilter: 'active',
+  searchQuery: '',
+  data: {
+    customers: [], batches: [], vendors: [], devices: [],
+    expenses: [], payments: [], inventory: [], deviceInventory: [], deliveries: []
+  }
+};
+
+function initDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const database = e.target.result;
+      STORES.forEach(s => {
+        if (!database.objectStoreNames.contains(s)) {
+          database.createObjectStore(s, { keyPath: 'id' });
+        }
+      });
+    };
+    req.onsuccess = (e) => { db = e.target.result; resolve(); };
+    req.onerror = (e) => reject(e);
+  });
+}
+
+function dbGetAll(storeName) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readonly');
+    const req = tx.objectStore(storeName).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+function dbPut(storeName, item) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    tx.objectStore(storeName).put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+function dbDelete(storeName, id) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, 'readwrite');
+    tx.objectStore(storeName).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function reloadAll() {
+  for (const s of STORES) {
+    state.data[s] = await dbGetAll(s);
+  }
+  render();
+}
+
+function uid(prefix = 'id') {
+  return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+}
+
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function daysBetween(dateStr) {
+  if (!dateStr) return 0;
+  const d1 = new Date(dateStr);
+  const d2 = new Date();
+  return Math.max(0, Math.floor((d2 - d1) / (1000 * 60 * 60 * 24)));
+}
+
+function fmtMoney(n) {
+  return Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+// ================= Calculations =================
+function getDeviceExpenseTotal(deviceId) {
+  return state.data.expenses
+    .filter(e => e.deviceId === deviceId)
+    .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+}
+
+function getBatchExpenseTotal(batchId) {
+  return state.data.expenses
+    .filter(e => e.batchId === batchId)
+    .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+}
+
+function getCustomerTotals(customerId) {
+  const received = state.data.payments
+    .filter(p => p.customerId === customerId)
+    .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+  const spent = state.data.expenses
+    .filter(e => e.customerId === customerId)
+    .reduce((sum, e) => sum + Number(e.amount || 0), 0);
+  const customerDevices = state.data.devices.filter(d => d.customerId === customerId);
+  const deliveredCount = customerDevices.filter(d => d.locationType === 'delivered').length;
+  const activeCount = customerDevices.filter(d => d.locationType !== 'delivered').length;
+  return { received, spent, balance: received - spent, deliveredCount, activeCount };
+}
+
+// ================= WhatsApp & Share =================
+function openWhatsApp(phone, text = '') {
+  const clean = (phone || '').replace(/[^\d]/g, '');
+  if (!clean) {
+    showToast('يرجى إضافة رقم الهاتف أولاً');
+    return;
+  }
+  const url = `https://wa.me/${clean}${text ? '?text=' + encodeURIComponent(text) : ''}`;
+  window.open(url, '_blank');
+}
+
+function dataURLtoFile(dataurl, filename) {
+  const arr = dataurl.split(',');
+  const mime = arr[0].match(/:(.*?);/)[1];
+  const bstr = atob(arr[1]);
+  let n = bstr.length;
+  const u8arr = new Uint8Array(n);
+  while (n--) u8arr[n] = bstr.charCodeAt(n);
+  return new File([u8arr], filename, { type: mime });
+}
+
+async function smartShare({ title, text, photos = [] }) {
+  try {
+    if (navigator.share) {
+      const shareData = { title, text };
+      if (photos.length > 0 && navigator.canShare) {
+        const files = photos.slice(0, 3).map((p, i) => dataURLtoFile(p, `device_${i + 1}.jpg`));
+        if (navigator.canShare({ files })) {
+          shareData.files = files;
+        }
+      }
+      await navigator.share(shareData);
+      return;
+    }
+  } catch (err) {
+    if (err.name === 'AbortError') return;
+  }
+  if (navigator.clipboard) {
+    await navigator.clipboard.writeText(text);
+    showToast('تم نسخ التقرير للحافظة للصقه في واتساب');
+  } else {
+    alert(text);
+  }
+}
+
+// ================= Image Compression =================
+function compressImageFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const MAX_W = 900;
+        let w = img.width;
+        let h = img.height;
+        if (w > MAX_W) {
+          h = Math.round((h * MAX_W) / w);
+          w = MAX_W;
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.68));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ================= Navigation & Modals =================
+function switchTab(tab) {
+  state.tab = tab;
+  state.selectedCustomerId = null;
+  state.selectedBatchId = null;
+  state.selectedDeviceId = null;
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.tab === tab);
+  });
+  render();
+}
+
+function openModal(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+// ================= Render Router =================
+function render() {
+  const app = document.getElementById('app');
+  if (state.selectedDeviceId) {
+    renderDeviceDetail(app);
+    return;
+  }
+  if (state.selectedBatchId) {
+    renderBatchDetail(app);
+    return;
+  }
+  if (state.selectedCustomerId) {
+    renderCustomerDetail(app);
+    return;
+  }
+  if (state.tab === 'dashboard') renderDashboard(app);
+  else if (state.tab === 'customers') renderCustomers(app);
+  else if (state.tab === 'devices') renderDevices(app);
+  else if (state.tab === 'vendors') renderVendors(app);
+}
+
+// ================= 1. Dashboard =================
+function renderDashboard(app) {
+  document.getElementById('headerTitle').textContent = 'متابعة الورشة';
+  const activeDevices = state.data.devices.filter(d => d.locationType !== 'delivered');
+  const withMe = activeDevices.filter(d => d.locationType === 'me').length;
+  const atVendors = activeDevices.filter(d => d.locationType === 'vendor').length;
+  const delayed = activeDevices.filter(d => d.locationType === 'vendor' && daysBetween(d.movedAt) >= 2);
+
+  let html = `
+    <div class="hero-card">
+      <div class="hero-label">الأجهزة قيد العمل حالياً</div>
+      <div class="hero-main-num">${activeDevices.length} <span style="font-size:0.95rem;font-weight:600;opacity:0.8;">جهاز</span></div>
+      <div class="hero-stats">
+        <div class="hero-stat-item">
+          <div class="hero-stat-val" style="color:#34D399;">${withMe}</div>
+          <div class="hero-stat-lbl">معي في الورشة</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-val" style="color:#FBBF24;">${atVendors}</div>
+          <div class="hero-stat-lbl">عند المحلات</div>
+        </div>
+        <div class="hero-stat-item">
+          <div class="hero-stat-val" style="color:#FB7185;">${delayed.length}</div>
+          <div class="hero-stat-lbl">متأخرة (+2 يوم)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-grid">
+      <button class="action-tile" onclick="openAddBatchModal()">
+        <span class="action-icon" style="background:var(--accent-soft);color:var(--accent-text);">➕</span>
+        <span>مجموعة / أجهزة</span>
+      </button>
+      <button class="action-tile" onclick="openAddPaymentModal()">
+        <span class="action-icon" style="background:var(--emerald-soft);color:var(--emerald);">💵</span>
+        <span>استلام دفعة</span>
+      </button>
+      <button class="action-tile" onclick="openDeliveryModal()">
+        <span class="action-icon" style="background:var(--violet-soft);color:var(--violet);">📦</span>
+        <span>تسليم للعميل</span>
+      </button>
+      <button class="action-tile" onclick="openBulkMoveModal()">
+        <span class="action-icon" style="background:var(--rose-soft);color:var(--rose);">🔄</span>
+        <span>نقل جماعي</span>
+      </button>
+    </div>
+  `;
+
+  if (delayed.length > 0) {
+    html += `<div class="card" style="border-color:rgba(244,63,94,0.35);">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div class="card-title" style="color:var(--rose);">⏰ أجهزة متأخرة عند المحلات</div>
+        <span class="pill pill-rose">${delayed.length}</span>
+      </div>
+      ${delayed.map(d => {
+        const v = state.data.vendors.find(x => x.id === d.vendorId);
+        const c = state.data.customers.find(x => x.id === d.customerId);
+        return `<div class="row-between" style="padding:8px 0;border-top:1px solid var(--border);cursor:pointer;" onclick="openDevice('${d.id}')">
+          <div>
+            <span class="device-code-tag">${d.code}</span> <strong>${d.model}</strong>
+            <div class="muted" style="margin-top:3px;">${c ? c.name : ''} • عند: ${v ? v.name : 'محل'} (${daysBetween(d.movedAt)} يوم)</div>
+          </div>
+          <span class="pill pill-accent">فتح ←</span>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  html += `<div class="card">
+    <div class="row-between" style="margin-bottom:10px;">
+      <div class="card-title">ملخص حسابات العملاء</div>
+      <button class="btn btn-sm btn-accent" onclick="openAddCustomerModal()">+ عميل</button>
+    </div>
+    ${state.data.customers.length === 0 ? '<div class="muted">لا يوجد عملاء بعد. أضف أول عميل للبدء.</div>' :
+      state.data.customers.map(c => {
+        const t = getCustomerTotals(c.id);
+        return `<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:15px;padding:12px;margin-bottom:8px;cursor:pointer;" onclick="openCustomer('${c.id}')">
+          <div class="row-between">
+            <strong style="font-size:0.96rem;">${c.name}</strong>
+            <span class="pill ${t.balance >= 0 ? 'pill-emerald' : 'pill-rose'}">المتبقي: ${fmtMoney(t.balance)}</span>
+          </div>
+          <div class="muted" style="margin-top:6px;">
+            مستلم: ${fmtMoney(t.received)} • مصروف كلي: ${fmtMoney(t.spent)} • حالي: ${t.activeCount} • مُسلّم: ${t.deliveredCount}
+          </div>
+        </div>`;
+      }).join('')
+    }
+  </div>`;
+
+  app.innerHTML = html;
+}
+
+// ================= 2. Customers List & Detail =================
+function renderCustomers(app) {
+  document.getElementById('headerTitle').textContent = 'العملاء والحسابات';
+  let html = `
+    <div class="row-between" style="margin-bottom:12px;">
+      <span class="muted">إجمالي العملاء: ${state.data.customers.length}</span>
+      <button class="btn btn-accent" onclick="openAddCustomerModal()">+ عميل جديد</button>
+    </div>
+  `;
+  if (state.data.customers.length === 0) {
+    html += `<div class="card muted">لم تقم بإضافة أي عميل بعد.</div>`;
+  } else {
+    html += state.data.customers.map(c => {
+      const t = getCustomerTotals(c.id);
+      return `<div class="card">
+        <div class="row-between">
+          <div onclick="openCustomer('${c.id}')" style="cursor:pointer;flex:1;">
+            <div class="card-title">${c.name}</div>
+            <div class="muted">${c.phone || 'بدون رقم هاتف'}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            ${c.phone ? `<button class="btn btn-sm btn-whatsapp" onclick="openWhatsApp('${c.phone}')">واتساب</button>` : ''}
+            <button class="btn btn-sm btn-accent" onclick="openCustomer('${c.id}')">التفاصيل</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="grid-3">
+          <div class="mini-box"><div class="mini-val">${fmtMoney(t.received)}</div><div class="mini-lbl">المستلم</div></div>
+          <div class="mini-box"><div class="mini-val" style="color:var(--accent-text);">${fmtMoney(t.spent)}</div><div class="mini-lbl">المصروف الكلي</div></div>
+          <div class="mini-box"><div class="mini-val" style="color:${t.balance>=0?'var(--emerald)':'var(--rose)'};">${fmtMoney(t.balance)}</div><div class="mini-lbl">المتبقي</div></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  app.innerHTML = html;
+}
+
+function openCustomer(id) {
+  state.selectedCustomerId = id;
+  state.selectedBatchId = null;
+  state.selectedDeviceId = null;
+  render();
+}
+
+function renderCustomerDetail(app) {
+  const c = state.data.customers.find(x => x.id === state.selectedCustomerId);
+  if (!c) { state.selectedCustomerId = null; render(); return; }
+  document.getElementById('headerTitle').textContent = c.name;
+  const t = getCustomerTotals(c.id);
+  const batches = state.data.batches.filter(b => b.customerId === c.id).reverse();
+  const payments = state.data.payments.filter(p => p.customerId === c.id).reverse();
+  const invItems = state.data.inventory.filter(i => i.customerId === c.id);
+  const deliveries = state.data.deliveries.filter(dl => dl.customerId === c.id).reverse();
+
+  let html = `
+    <div class="row-between" style="margin-bottom:10px;">
+      <button class="btn btn-sm btn-ghost" onclick="state.selectedCustomerId=null;render();">← العملاء</button>
+      <div style="display:flex;gap:6px;">
+        ${c.phone ? `<button class="btn btn-sm btn-whatsapp" onclick="openWhatsApp('${c.phone}')">واتساب</button>` : ''}
+        <button class="btn btn-sm btn-ghost" onclick="shareCustomerStatement('${c.id}')">📤 كشف الحساب</button>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="row-between">
+        <div>
+          <div class="hero-label">الرصيد المتبقي للعميل</div>
+          <div class="hero-main-num" style="margin-bottom:8px;">${fmtMoney(t.balance)}</div>
+        </div>
+        <div style="text-align:left;">
+          <span class="pill" style="background:rgba(255,255,255,0.14);color:#fff;">مُسلّم: ${t.deliveredCount} جهاز</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-item"><div class="hero-stat-val">${fmtMoney(t.received)}</div><div class="hero-stat-lbl">المستلم الكلي</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-val" style="color:#FBBF24;">${fmtMoney(t.spent)}</div><div class="hero-stat-lbl">المصروف الكلي</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-val">${t.activeCount}</div><div class="hero-stat-lbl">أجهزة حالية</div></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <button class="btn btn-sm btn-emerald" onclick="openAddPaymentModal('${c.id}')">+ استلام دفعة</button>
+        <button class="btn btn-sm btn-accent" onclick="openDeliveryModal('${c.id}')">📦 تسليم أجهزة</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn ${state.customerSubTab==='batches'?'active':''}" onclick="state.customerSubTab='batches';render();">المجموعات (${batches.length})</button>
+      <button class="tab-btn ${state.customerSubTab==='inventory'?'active':''}" onclick="state.customerSubTab='inventory';render();">المخزون (${invItems.length})</button>
+      <button class="tab-btn ${state.customerSubTab==='deliveries'?'active':''}" onclick="state.customerSubTab='deliveries';render();">التسليمات (${deliveries.length})</button>
+      <button class="tab-btn ${state.customerSubTab==='payments'?'active':''}" onclick="state.customerSubTab='payments';render();">الدفعات (${payments.length})</button>
+    </div>
+  `;
+
+  if (state.customerSubTab === 'batches') {
+    html += `<button class="btn btn-accent btn-block" style="margin-bottom:10px;" onclick="openAddBatchModal('${c.id}')">+ مجموعة أجهزة جديدة</button>`;
+    if (batches.length === 0) {
+      html += `<div class="card muted">لا توجد مجموعات مسجلة لهذا العميل.</div>`;
+    } else {
+      html += batches.map(b => {
+        const bDevs = state.data.devices.filter(d => d.batchId === b.id);
+        const rem = bDevs.filter(d => d.locationType !== 'delivered').length;
+        const deliv = bDevs.filter(d => d.locationType === 'delivered').length;
+        const pct = bDevs.length ? Math.round((deliv / bDevs.length) * 100) : 0;
+        const bSpent = getBatchExpenseTotal(b.id);
+        return `<div class="card" onclick="openBatch('${b.id}')" style="cursor:pointer;">
+          <div class="row-between">
+            <strong>${b.title}</strong>
+            <span class="pill ${rem === 0 ? 'pill-emerald' : 'pill-accent'}">${rem === 0 ? 'مكتملة' : `متبقي ${rem} من ${bDevs.length}`}</span>
+          </div>
+          <div class="muted" style="margin-top:6px;">
+            ${b.createdAt} • مُسلّم: ${deliv} • <strong>مصروف المجموعة: ${fmtMoney(bSpent)}</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join('');
+    }
+  } else if (state.customerSubTab === 'inventory') {
+    html += `<button class="btn btn-accent btn-block" style="margin-bottom:10px;" onclick="openAddInventoryModal('${c.id}')">+ إضافة صنف لمخزون العميل</button>`;
+    if (invItems.length === 0) {
+      html += `<div class="card muted">مخزون العميل فارغ (رامات، هاردات، شواحن، شنط).</div>`;
+    } else {
+      html += invItems.map(item => `
+        <div class="card row-between">
+          <div>
+            <strong>${item.itemName}</strong>
+            <div class="muted">المتوفر: <strong style="color:${item.quantity>0?'var(--emerald)':'var(--rose)'};">${item.quantity}</strong></div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm btn-ghost" onclick="adjustInventoryQty('${item.id}', -1)">-1</button>
+            <button class="btn btn-sm btn-accent" onclick="adjustInventoryQty('${item.id}', 1)">+1</button>
+          </div>
+        </div>
+      `).join('');
+    }
+  } else if (state.customerSubTab === 'deliveries') {
+    if (deliveries.length === 0) {
+      html += `<div class="card muted">لم يتم تسجيل عمليات تسليم لهذا العميل بعد.</div>`;
+    } else {
+      html += deliveries.map(dl => {
+        const dList = state.data.devices.filter(d => d.deliveryId === dl.id);
+        const totalDelivExp = dList.reduce((s, d) => s + getDeviceExpenseTotal(d.id), 0);
+        return `<div class="card">
+          <div class="row-between">
+            <strong>📦 تسليم ${dl.deliveredAt}</strong>
+            <span class="pill pill-emerald">${dList.length} أجهزة</span>
+          </div>
+          <div class="muted" style="margin:6px 0;">مصاريف الأجهزة المسلمة: <strong>${fmtMoney(totalDelivExp)}</strong></div>
+          ${dList.map(d => {
+            const b = state.data.batches.find(x => x.id === d.batchId);
+            return `<div style="font-size:0.83rem;padding:5px 0;border-top:1px solid var(--border);">
+              <span class="device-code-tag">${d.code}</span> ${d.model} — <span class="muted">${b ? b.title : ''}</span> (${fmtMoney(getDeviceExpenseTotal(d.id))})
+            </div>`;
+          }).join('')}
+          <button class="btn btn-sm btn-ghost" style="margin-top:8px;" onclick="shareDeliveryReport('${dl.id}')">📤 مشاركة بيان التسليم</button>
+        </div>`;
+      }).join('');
+    }
+  } else if (state.customerSubTab === 'payments') {
+    html += `<button class="btn btn-emerald btn-block" style="margin-bottom:10px;" onclick="openAddPaymentModal('${c.id}')">+ تسجيل مبلغ مستلم</button>`;
+    if (payments.length === 0) {
+      html += `<div class="card muted">لا توجد دفعات مستلمة مسجلة.</div>`;
+    } else {
+      html += payments.map(p => `
+        <div class="card row-between">
+          <div>
+            <strong style="color:var(--emerald);">+ ${fmtMoney(p.amount)}</strong>
+            <div class="muted">${p.receivedAt} ${p.notes ? '• ' + p.notes : ''}</div>
+          </div>
+          <button class="btn btn-sm btn-rose" onclick="deletePayment('${p.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
+  }
+
+  app.innerHTML = html;
+}
+
+// ================= 3. Batch Detail =================
+function openBatch(batchId) {
+  state.selectedBatchId = batchId;
+  state.selectedDeviceId = null;
+  render();
+}
+
+function renderBatchDetail(app) {
+  const b = state.data.batches.find(x => x.id === state.selectedBatchId);
+  if (!b) { state.selectedBatchId = null; render(); return; }
+  const c = state.data.customers.find(x => x.id === b.customerId);
+  document.getElementById('headerTitle').textContent = b.title;
+  const devices = state.data.devices.filter(d => d.batchId === b.id);
+  const batchExpenses = state.data.expenses.filter(e => e.batchId === b.id && !e.deviceId);
+  const totalBatchSpent = getBatchExpenseTotal(b.id);
+
+  let html = `
+    <div class="row-between" style="margin-bottom:10px;">
+      <button class="btn btn-sm btn-ghost" onclick="state.selectedBatchId=null;render();">← ${c ? c.name : 'رجوع'}</button>
+      <button class="btn btn-sm btn-ghost" onclick="shareBatchReport('${b.id}')">📤 مشاركة المجموعة</button>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <div class="card-title">${b.title}</div>
+          <div class="muted">${c ? c.name : ''} • ${b.createdAt}</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-val" style="color:var(--accent-text);">${fmtMoney(totalBatchSpent)}</div>
+          <div class="mini-lbl">مصروف المجموعة</div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <button class="btn btn-sm btn-accent" onclick="openAddDeviceToBatchModal('${b.id}')">+ جهاز للمجموعة</button>
+        <button class="btn btn-sm btn-ghost" onclick="openBulkMoveModal('${b.id}')">🔄 نقل المجموعة لمحل</button>
+        <button class="btn btn-sm btn-ghost" onclick="openAddExpenseModal({customerId:'${b.customerId}', batchId:'${b.id}'})">+ مصروف عام</button>
+        <button class="btn btn-sm btn-emerald" onclick="openDeliveryModal('${b.customerId}')">📦 تسليم للعميل</button>
+      </div>
+    </div>
+  `;
+
+  if (batchExpenses.length > 0) {
+    html += `<div class="card">
+      <div class="card-title" style="margin-bottom:6px;">مصاريف عامة على المجموعة</div>
+      ${batchExpenses.map(e => `
+        <div class="row-between" style="padding:6px 0;border-bottom:1px solid var(--border);">
+          <span>${e.description} <span class="muted">(${e.createdAt})</span></span>
+          <strong>${fmtMoney(e.amount)}</strong>
+        </div>
+      `).join('')}
+    </div>`;
+  }
+
+  html += `<div class="card-title" style="margin:12px 0 8px;">أجهزة المجموعة (${devices.length})</div>`;
+  html += devices.map(d => renderDeviceCard(d, false)).join('');
+  app.innerHTML = html;
+}
+
+// ================= 4. Devices List & Detail =================
+function renderDevices(app) {
+  document.getElementById('headerTitle').textContent = 'الأجهزة والصيانة';
+  let list = state.data.devices;
+  if (state.deviceFilter === 'active') list = list.filter(d => d.locationType !== 'delivered');
+  else if (state.deviceFilter === 'me') list = list.filter(d => d.locationType === 'me');
+  else if (state.deviceFilter === 'vendor') list = list.filter(d => d.locationType === 'vendor');
+  else if (state.deviceFilter === 'delivered') list = list.filter(d => d.locationType === 'delivered');
+
+  if (state.searchQuery.trim()) {
+    const q = state.searchQuery.trim().toLowerCase();
+    list = list.filter(d =>
+      (d.code || '').toLowerCase().includes(q) ||
+      (d.model || '').toLowerCase().includes(q) ||
+      (d.marker || '').toLowerCase().includes(q)
+    );
+  }
+
+  let html = `
+    <div class="row-between" style="margin-bottom:8px;">
+      <input type="text" placeholder="بحث بالكود أو الموديل أو العلامة..." value="${state.searchQuery}"
+        oninput="state.searchQuery=this.value;render();" style="margin:0;flex:1;" />
+      <button class="btn btn-accent" onclick="openAddBatchModal()">+ إضافة</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn ${state.deviceFilter==='active'?'active':''}" onclick="state.deviceFilter='active';render();">الحالية</button>
+      <button class="tab-btn ${state.deviceFilter==='me'?'active':''}" onclick="state.deviceFilter='me';render();">معي</button>
+      <button class="tab-btn ${state.deviceFilter==='vendor'?'active':''}" onclick="state.deviceFilter='vendor';render();">عند المحلات</button>
+      <button class="tab-btn ${state.deviceFilter==='delivered'?'active':''}" onclick="state.deviceFilter='delivered';render();">المُسلّمة</button>
+    </div>
+  `;
+
+  if (list.length === 0) {
+    html += `<div class="card muted">لا توجد أجهزة مطابقة للعرض الحالي.</div>`;
+  } else {
+    html += list.map(d => renderDeviceCard(d, true)).join('');
+  }
+  app.innerHTML = html;
+}
+
+function renderDeviceCard(d, showCustomer = true) {
+  const c = state.data.customers.find(x => x.id === d.customerId);
+  const b = state.data.batches.find(x => x.id === d.batchId);
+  const v = state.data.vendors.find(x => x.id === d.vendorId);
+  const exp = getDeviceExpenseTotal(d.id);
+
+  let statusBadge = `<span class="pill pill-emerald">معي</span>`;
+  if (d.locationType === 'vendor') {
+    const days = daysBetween(d.movedAt);
+    statusBadge = `<span class="pill ${days >= 2 ? 'pill-rose' : 'pill-violet'}">عند: ${v ? v.name : 'محل'} (${days} ي)</span>`;
+  } else if (d.locationType === 'delivered') {
+    statusBadge = `<span class="pill pill-neutral">مُسلّم (${d.deliveredAt || ''})</span>`;
+  }
+
+  return `<div class="card" onclick="openDevice('${d.id}')" style="cursor:pointer;">
+    <div class="row-between">
+      <div>
+        <span class="device-code-tag">${d.code}</span> <strong>${d.model}</strong>
+        ${d.marker ? `<span class="muted"> (${d.marker})</span>` : ''}
+      </div>
+      ${statusBadge}
+    </div>
+    <div class="muted" style="margin-top:8px;">
+      ${showCustomer && c ? `العميل: <strong>${c.name}</strong> • ` : ''}
+      ${b ? `${b.title} • ` : ''}
+      مصروف: <strong>${fmtMoney(exp)}</strong>
+      ${(d.photos && d.photos.length) ? ` • 📷 ${d.photos.length}` : ''}
+    </div>
+  </div>`;
+}
+
+function openDevice(id) {
+  state.selectedDeviceId = id;
+  render();
+}
+
+function renderDeviceDetail(app) {
+  const d = state.data.devices.find(x => x.id === state.selectedDeviceId);
+  if (!d) { state.selectedDeviceId = null; render(); return; }
+  const c = state.data.customers.find(x => x.id === d.customerId);
+  const b = state.data.batches.find(x => x.id === d.batchId);
+  const v = state.data.vendors.find(x => x.id === d.vendorId);
+  const devExpenses = state.data.expenses.filter(e => e.deviceId === d.id);
+  const devParts = state.data.deviceInventory.filter(u => u.deviceId === d.id);
+  const totalExp = getDeviceExpenseTotal(d.id);
+
+  document.getElementById('headerTitle').textContent = `جهاز ${d.code}`;
+
+  let html = `
+    <div class="row-between" style="margin-bottom:10px;">
+      <button class="btn btn-sm btn-ghost" onclick="state.selectedDeviceId=null;render();">← رجوع</button>
+      <div style="display:flex;gap:6px;">
+        ${v && v.phone ? `<button class="btn btn-sm btn-whatsapp" onclick="openWhatsApp('${v.phone}', 'بخصوص جهاز ${d.code} - ${d.model}')">واتساب المحل</button>` : ''}
+        ${c && c.phone ? `<button class="btn btn-sm btn-whatsapp" onclick="openWhatsApp('${c.phone}', 'بخصوص جهاز ${d.code} - ${d.model}')">واتساب العميل</button>` : ''}
+        <button class="btn btn-sm btn-accent" onclick="shareDevice('${d.id}')">📤 مشاركة</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <div>
+          <div class="card-title"><span class="device-code-tag">${d.code}</span> ${d.model}</div>
+          <div class="muted" style="margin-top:4px;">علامة: ${d.marker || 'لا يوجد'}</div>
+          <div class="muted">العميل: ${c ? c.name : ''} | ${b ? b.title : ''}</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-val" style="color:var(--accent-text);">${fmtMoney(totalExp)}</div>
+          <div class="mini-lbl">مصروف الجهاز</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <label>موقع وحالة الجهاز الحالية:</label>
+      <select onchange="changeDeviceLocation('${d.id}', this.value)">
+        <option value="me" ${d.locationType==='me'?'selected':''}>معي أنا (في الورشة)</option>
+        ${state.data.vendors.map(vn => `<option value="vendor:${vn.id}" ${d.locationType==='vendor' && d.vendorId===vn.id?'selected':''}>عند محل: ${vn.name}</option>`).join('')}
+        <option value="delivered" ${d.locationType==='delivered'?'selected':''}>تم التسليم للعميل</option>
+      </select>
+      ${d.locationType === 'vendor' ? `<div class="muted">تاريخ الخروج للمحل: ${d.movedAt} (منذ ${daysBetween(d.movedAt)} يوم)</div>` : ''}
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div class="card-title">المهام والمصاريف الخاصة بالجهاز</div>
+        <button class="btn btn-sm btn-accent" onclick="openAddExpenseModal({customerId:'${d.customerId}', batchId:'${d.batchId}', deviceId:'${d.id}'})">+ مهمة / مصروف</button>
+      </div>
+      ${devExpenses.length === 0 ? '<div class="muted">لا توجد مصاريف مسجلة على هذا الجهاز بعد.</div>' :
+        devExpenses.map(e => {
+          const ev = state.data.vendors.find(x => x.id === e.vendorId);
+          return `<div class="row-between" style="padding:7px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <strong>${e.description}</strong>
+              <div class="muted">${ev ? ev.name + ' • ' : ''}${e.createdAt}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong>${fmtMoney(e.amount)}</strong>
+              <button class="btn btn-sm btn-rose" onclick="deleteExpense('${e.id}')">×</button>
+            </div>
+          </div>`;
+        }).join('')
+      }
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div class="card-title">قطع مسحوبة من مخزون العميل</div>
+        <button class="btn btn-sm btn-emerald" onclick="openUseInventoryModal('${d.id}')">+ سحب قطعة</button>
+      </div>
+      ${devParts.length === 0 ? '<div class="muted">لم يتم سحب قطع من مخزون العميل لهذا الجهاز.</div>' :
+        devParts.map(u => {
+          const item = state.data.inventory.find(i => i.id === u.inventoryItemId);
+          return `<div class="row-between" style="padding:7px 0;border-bottom:1px solid var(--border);">
+            <div>
+              <strong>${item ? item.itemName : 'قطعة'}</strong> (الكمية: ${u.quantityUsed})
+              <div class="muted">${u.usedAt}</div>
+            </div>
+            <button class="btn btn-sm btn-rose" onclick="returnInventoryPart('${u.id}')">إرجاع</button>
+          </div>`;
+        }).join('')
+      }
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="margin-bottom:8px;">
+        <div class="card-title">صور الجهاز (${(d.photos || []).length})</div>
+        <label class="btn btn-sm btn-accent" style="margin:0;cursor:pointer;">
+          📷 إضافة صورة
+          <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handleAddDevicePhoto('${d.id}', this)" />
+        </label>
+      </div>
+      ${!(d.photos && d.photos.length) ? '<div class="muted">صوّر الجهاز قبل أو بعد التجهيز لتوثيق حالته ومشاركتها.</div>' :
+        `<div class="photo-grid">
+          ${d.photos.map((p, idx) => `
+            <div class="photo-item">
+              <img src="${p}" alt="صورة الجهاز" onclick="previewPhoto('${p}')" />
+              <button class="photo-del" onclick="deleteDevicePhoto('${d.id}', ${idx})">حذف</button>
+            </div>
+          `).join('')}
+        </div>`
+      }
+    </div>
+  `;
+
+  app.innerHTML = html;
+}
+
+// ================= 5. Vendors & Backup =================
+function renderVendors(app) {
+  document.getElementById('headerTitle').textContent = 'المحلات والنسخ الاحتياطي';
+  let html = `
+    <div class="card">
+      <div class="row-between" style="margin-bottom:10px;">
+        <div class="card-title">محلات الصيانة والتجهيز</div>
+        <button class="btn btn-sm btn-accent" onclick="openAddVendorModal()">+ إضافة محل</button>
+      </div>
+      ${state.data.vendors.length === 0 ? '<div class="muted">أضف المحلات التي تتعامل معها (طباعة كيبورد، شاشات، بوهية، استيكرات...).</div>' :
+        state.data.vendors.map(v => {
+          const count = state.data.devices.filter(d => d.locationType === 'vendor' && d.vendorId === v.id).length;
+          return `<div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:8px;">
+            <div class="row-between">
+              <div>
+                <strong>${v.name}</strong>
+                <div class="muted">${v.specialty || ''} ${v.phone ? '• ' + v.phone : ''}</div>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <span class="pill pill-violet">${count} أجهزة</span>
+                ${v.phone ? `<button class="btn btn-sm btn-whatsapp" onclick="openWhatsApp('${v.phone}')">واتساب</button>` : ''}
+              </div>
+            </div>
+          </div>`;
+        }).join('')
+      }
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:6px;">النسخ الاحتياطي للبيانات</div>
+      <div class="muted" style="margin-bottom:12px;">
+        جميع بياناتك وصورك محفوظة أوفلاين على هذا الجوال. احتفظ بنسخة احتياطية دورياً.
+      </div>
+      <div class="grid-2">
+        <button class="btn btn-accent" onclick="exportBackup()">⬇️ تصدير نسخة</button>
+        <label class="btn btn-ghost" style="margin:0;cursor:pointer;">
+          ⬆️ استيراد نسخة
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(this)" />
+        </label>
+      </div>
+    </div>
+  `;
+  app.innerHTML = html;
+}
+
+// ================= Actions & Modals Logic =================
+function openAddCustomerModal() {
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">إضافة عميل جديد</div>
+    <label>اسم العميل *</label>
+    <input id="custName" placeholder="مثال: أحمد محمد" />
+    <label>رقم الواتساب (مع رمز الدولة)</label>
+    <input id="custPhone" type="tel" placeholder="مثال: 971501234567" />
+    <label>ملاحظات</label>
+    <input id="custNotes" placeholder="ملاحظات اختيارية" />
+    <div class="grid-2">
+      <button class="btn btn-accent" onclick="saveCustomer()">حفظ العميل</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function saveCustomer() {
+  const name = document.getElementById('custName').value.trim();
+  if (!name) return showToast('يرجى إدخال اسم العميل');
+  await dbPut('customers', {
+    id: uid('cust'),
+    name,
+    phone: document.getElementById('custPhone').value.trim(),
+    notes: document.getElementById('custNotes').value.trim()
+  });
+  closeModal();
+  showToast('تم حفظ العميل');
+  await reloadAll();
+}
+
+function openAddVendorModal() {
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">إضافة محل صيانة / تجهيز</div>
+    <label>اسم المحل *</label>
+    <input id="vendName" placeholder="مثال: محل طباعة الكيبورد" />
+    <label>التخصص</label>
+    <input id="vendSpec" placeholder="مثال: طباعة عربي / شاشات / بوهية" />
+    <label>رقم الواتساب (مع رمز الدولة)</label>
+    <input id="vendPhone" type="tel" placeholder="مثال: 971501234567" />
+    <div class="grid-2">
+      <button class="btn btn-accent" onclick="saveVendor()">حفظ المحل</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function saveVendor() {
+  const name = document.getElementById('vendName').value.trim();
+  if (!name) return showToast('يرجى إدخال اسم المحل');
+  await dbPut('vendors', {
+    id: uid('vend'),
+    name,
+    specialty: document.getElementById('vendSpec').value.trim(),
+    phone: document.getElementById('vendPhone').value.trim()
+  });
+  closeModal();
+  showToast('تم حفظ المحل');
+  await reloadAll();
+}
+
+function openAddBatchModal(preCustomerId = '') {
+  if (state.data.customers.length === 0) {
+    showToast('أضف عميلاً أولاً قبل إضافة مجموعة');
+    openAddCustomerModal();
+    return;
+  }
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">إضافة مجموعة أجهزة جديدة</div>
+    <label>العميل *</label>
+    <select id="batchCust">
+      ${state.data.customers.map(c => `<option value="${c.id}" ${c.id===preCustomerId?'selected':''}>${c.name}</option>`).join('')}
+    </select>
+    <label>اسم / وصف المجموعة *</label>
+    <input id="batchTitle" value="مجموعة ${todayISO()}" />
+    <label>إضافة أجهزة سريعة (اكتب موديل كل جهاز في سطر منفصل)</label>
+    <textarea id="batchDevicesText" rows="4" placeholder="مثال:
+HP EliteBook 840 G5 - ستيكر أزرق
+Dell Latitude 5420 - سيريال 4821
+Lenovo ThinkPad T480"></textarea>
+    <div class="grid-2">
+      <button class="btn btn-accent" onclick="saveBatchWithDevices()">حفظ المجموعة</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function saveBatchWithDevices() {
+  const customerId = document.getElementById('batchCust').value;
+  const title = document.getElementById('batchTitle').value.trim() || `مجموعة ${todayISO()}`;
+  const lines = document.getElementById('batchDevicesText').value.split('
+').map(l => l.trim()).filter(Boolean);
+  const batchId = uid('batch');
+  await dbPut('batches', {
+    id: batchId,
+    customerId,
+    title,
+    createdAt: todayISO()
+  });
+
+  let nextNum = state.data.devices.length + 101;
+  for (const line of lines) {
+    const parts = line.split('-');
+    const model = parts[0].trim();
+    const marker = parts.slice(1).join('-').trim();
+    await dbPut('devices', {
+      id: uid('dev'),
+      code: 'D-' + nextNum++,
+      customerId,
+      batchId,
+      model,
+      marker,
+      locationType: 'me',
+      vendorId: '',
+      movedAt: todayISO(),
+      photos: []
+    });
+  }
+  closeModal();
+  showToast('تم إنشاء المجموعة بنجاح');
+  await reloadAll();
+}
+
+function openAddDeviceToBatchModal(batchId) {
+  const b = state.data.batches.find(x => x.id === batchId);
+  if (!b) return;
+  const nextCode = 'D-' + (state.data.devices.length + 101);
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">إضافة جهاز إلى ${b.title}</div>
+    <label>كود الجهاز السريع</label>
+    <input id="devCode" value="${nextCode}" />
+    <label>موديل اللابتوب *</label>
+    <input id="devModel" placeholder="مثال: Dell Latitude 7490" />
+    <label>علامة تمييز (سيريال / لون / ملاحظة)</label>
+    <input id="devMarker" placeholder="مثال: آخر 4 أرقام 9920" />
+    <div class="grid-2">
+      <button class="btn btn-accent" onclick="saveSingleDevice('${b.id}', '${b.customerId}')">إضافة الجهاز</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function saveSingleDevice(batchId, customerId) {
+  const model = document.getElementById('devModel').value.trim();
+  if (!model) return showToast('يرجى إدخال موديل الجهاز');
+  await dbPut('devices', {
+    id: uid('dev'),
+    code: document.getElementById('devCode').value.trim() || ('D-' + (state.data.devices.length + 101)),
+    customerId,
+    batchId,
+    model,
+    marker: document.getElementById('devMarker').value.trim(),
+    locationType: 'me',
+    vendorId: '',
+    movedAt: todayISO(),
+    photos: []
+  });
+  closeModal();
+  showToast('تمت إضافة الجهاز');
+  await reloadAll();
+}
+
+async function changeDeviceLocation(deviceId, val) {
+  const d = state.data.devices.find(x => x.id === deviceId);
+  if (!d) return;
+  if (val === 'me') {
+    d.locationType = 'me';
+    d.vendorId = '';
+  } else if (val === 'delivered') {
+    d.locationType = 'delivered';
+    d.deliveredAt = todayISO();
+  } else if (val.startsWith('vendor:')) {
+    d.locationType = 'vendor';
+    d.vendorId = val.split(':')[1];
+    d.movedAt = todayISO();
+  }
+  await dbPut('devices', d);
+  showToast('تم تحديث موقع الجهاز');
+  await reloadAll();
+}
+
+function openAddExpenseModal({ customerId, batchId = '', deviceId = '' }) {
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">تسجيل مهمة / مصروف</div>
+    <label>الوصف (الخدمة أو القطعة) *</label>
+    <input id="expDesc" placeholder="مثال: طباعة كيبورد عربي / تغيير شاشة / بوهية" />
+    <label>المبلغ المصروف *</label>
+    <input id="expAmount" type="number" step="0.01" placeholder="0" />
+    <label>المحل / الجهة (اختياري)</label>
+    <select id="expVendor">
+      <option value="">-- بدون تحديد محل --</option>
+      ${state.data.vendors.map(v => `<option value="${v.id}">${v.name}</option>`).join('')}
+    </select>
+    <div class="grid-2">
+      <button class="btn btn-accent" onclick="saveExpense('${customerId}','${batchId}','${deviceId}')">حفظ المصروف</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function saveExpense(customerId, batchId, deviceId) {
+  const description = document.getElementById('expDesc').value.trim();
+  const amount = parseFloat(document.getElementById('expAmount').value);
+  if (!description || isNaN(amount) || amount <= 0) return showToast('أدخل الوصف والمبلغ بشكل صحيح');
+  await dbPut('expenses', {
+    id: uid('exp'),
+    customerId,
+    batchId,
+    deviceId,
+    vendorId: document.getElementById('expVendor').value,
+    description,
+    amount,
+    createdAt: todayISO()
+  });
+  closeModal();
+  showToast('تم تسجيل المصروف');
+  await reloadAll();
+}
+
+async function deleteExpense(id) {
+  await dbDelete('expenses', id);
+  showToast('تم حذف المصروف');
+  await reloadAll();
+}
+
+function openAddPaymentModal(preCustomerId = '') {
+  if (state.data.customers.length === 0) return showToast('أضف عميلاً أولاً');
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">تسجيل مبلغ مستلم من عميل</div>
+    <label>العميل *</label>
+    <select id="payCust">
+      ${state.data.customers.map(c => `<option value="${c.id}" ${c.id===preCustomerId?'selected':''}>${c.name}</option>`).join('')}
+    </select>
+    <label>المبلغ المستلم *</label>
+    <input id="payAmount" type="number" step="0.01" placeholder="0" />
+    <label>ملاحظة</label>
+    <input id="payNotes" placeholder="مثال: عُهدة تجهيز دفعة جديدة" />
+    <div class="grid-2">
+      <button class="btn btn-emerald" onclick="savePayment()">حفظ الدفعة</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function savePayment() {
+  const customerId = document.getElementById('payCust').value;
+  const amount = parseFloat(document.getElementById('payAmount').value);
+  if (isNaN(amount) || amount <= 0) return showToast('أدخل مبلغاً صحيحاً');
+  await dbPut('payments', {
+    id: uid('pay'),
+    customerId,
+    amount,
+    receivedAt: todayISO(),
+    notes: document.getElementById('payNotes').value.trim()
+  });
+  closeModal();
+  showToast('تم تسجيل المبلغ المستلم');
+  await reloadAll();
+}
+
+async function deletePayment(id) {
+  await dbDelete('payments', id);
+  showToast('تم حذف الدفعة');
+  await reloadAll();
+}
+
+// ================= Customer Inventory =================
+function openAddInventoryModal(customerId) {
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">إضافة لمخزون العميل</div>
+    <label>اسم القطعة (رام / هارد / شاحن / شنطة) *</label>
+    <input id="invName" placeholder="مثال: رام DDR4 8GB" />
+    <label>الكمية المضافة *</label>
+    <input id="invQty" type="number" value="1" min="1" />
+    <div class="grid-2">
+      <button class="btn btn-accent" onclick="saveInventoryItem('${customerId}')">حفظ في المخزون</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function saveInventoryItem(customerId) {
+  const itemName = document.getElementById('invName').value.trim();
+  const quantity = parseInt(document.getElementById('invQty').value, 10);
+  if (!itemName || isNaN(quantity) || quantity <= 0) return showToast('أدخل اسم القطعة والكمية');
+  await dbPut('inventory', {
+    id: uid('inv'),
+    customerId,
+    itemName,
+    quantity,
+    updatedAt: todayISO()
+  });
+  closeModal();
+  showToast('تمت الإضافة لمخزون العميل');
+  await reloadAll();
+}
+
+async function adjustInventoryQty(itemId, delta) {
+  const item = state.data.inventory.find(i => i.id === itemId);
+  if (!item) return;
+  item.quantity = Math.max(0, Number(item.quantity) + delta);
+  item.updatedAt = todayISO();
+  await dbPut('inventory', item);
+  await reloadAll();
+}
+
+function openUseInventoryModal(deviceId) {
+  const d = state.data.devices.find(x => x.id === deviceId);
+  if (!d) return;
+  const available = state.data.inventory.filter(i => i.customerId === d.customerId && i.quantity > 0);
+  if (available.length === 0) {
+    showToast('لا توجد قطع متوفرة في مخزون هذا العميل حالياً');
+    return;
+  }
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">سحب قطعة من مخزون العميل</div>
+    <label>اختر القطعة المتوفرة *</label>
+    <select id="useInvId">
+      ${available.map(i => `<option value="${i.id}">${i.itemName} (المتوفر: ${i.quantity})</option>`).join('')}
+    </select>
+    <label>الكمية المستخدمة *</label>
+    <input id="useInvQty" type="number" value="1" min="1" />
+    <div class="grid-2">
+      <button class="btn btn-emerald" onclick="confirmUseInventory('${deviceId}')">تأكيد والخصم</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function confirmUseInventory(deviceId) {
+  const invId = document.getElementById('useInvId').value;
+  const qty = parseInt(document.getElementById('useInvQty').value, 10);
+  const item = state.data.inventory.find(i => i.id === invId);
+  if (!item || isNaN(qty) || qty <= 0 || qty > item.quantity) {
+    return showToast('الكمية المطلوبة غير متوفرة في المخزون');
+  }
+  item.quantity -= qty;
+  item.updatedAt = todayISO();
+  await dbPut('inventory', item);
+  await dbPut('deviceInventory', {
+    id: uid('dinv'),
+    deviceId,
+    inventoryItemId: invId,
+    quantityUsed: qty,
+    usedAt: todayISO()
+  });
+  closeModal();
+  showToast('تم تركيب القطعة وخصمها من مخزون العميل');
+  await reloadAll();
+}
+
+async function returnInventoryPart(usageId) {
+  const usage = state.data.deviceInventory.find(u => u.id === usageId);
+  if (!usage) return;
+  const item = state.data.inventory.find(i => i.id === usage.inventoryItemId);
+  if (item) {
+    item.quantity += Number(usage.quantityUsed || 0);
+    await dbPut('inventory', item);
+  }
+  await dbDelete('deviceInventory', usageId);
+  showToast('تمت إعادة القطعة لمخزون العميل');
+  await reloadAll();
+}
+
+// ================= Mixed Delivery & Bulk Move =================
+function openDeliveryModal(preCustomerId = '') {
+  if (state.data.customers.length === 0) return showToast('لا يوجد عملاء');
+  const custId = preCustomerId || state.data.customers[0].id;
+  renderDeliveryModalContent(custId);
+}
+
+function renderDeliveryModalContent(custId) {
+  const readyDevices = state.data.devices.filter(d => d.customerId === custId && d.locationType !== 'delivered');
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">📦 تسليم أجهزة للعميل (من مجموعة أو أكثر)</div>
+    <label>اختر العميل</label>
+    <select onchange="renderDeliveryModalContent(this.value)">
+      ${state.data.customers.map(c => `<option value="${c.id}" ${c.id===custId?'selected':''}>${c.name}</option>`).join('')}
+    </select>
+    <label>حدد الأجهزة المراد تسليمها الآن:</label>
+    ${readyDevices.length === 0 ? '<div class="muted" style="margin-bottom:10px;">لا توجد أجهزة متبقية لهذا العميل.</div>' :
+      readyDevices.map(d => {
+        const b = state.data.batches.find(x => x.id === d.batchId);
+        return `<label class="checkbox-row">
+          <input type="checkbox" class="deliv-chk" value="${d.id}" />
+          <div>
+            <span class="device-code-tag">${d.code}</span> <strong>${d.model}</strong>
+            <div class="muted">${b ? b.title : ''} • مصروف: ${fmtMoney(getDeviceExpenseTotal(d.id))}</div>
+          </div>
+        </label>`;
+      }).join('')
+    }
+    <div class="grid-2" style="margin-top:10px;">
+      <button class="btn btn-accent" onclick="confirmDelivery('${custId}')">تأكيد التسليم</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function confirmDelivery(customerId) {
+  const checked = Array.from(document.querySelectorAll('.deliv-chk:checked')).map(el => el.value);
+  if (checked.length === 0) return showToast('اختر جهازاً واحداً على الأقل للتسليم');
+  const deliveryId = uid('deliv');
+  const deliveredAt = todayISO();
+  await dbPut('deliveries', {
+    id: deliveryId,
+    customerId,
+    deliveredAt
+  });
+  for (const devId of checked) {
+    const d = state.data.devices.find(x => x.id === devId);
+    if (d) {
+      d.locationType = 'delivered';
+      d.deliveryId = deliveryId;
+      d.deliveredAt = deliveredAt;
+      await dbPut('devices', d);
+    }
+  }
+  closeModal();
+  showToast(`تم تسليم ${checked.length} أجهزة بنجاح`);
+  await reloadAll();
+}
+
+function openBulkMoveModal(filterBatchId = '') {
+  const activeDevices = state.data.devices.filter(d =>
+    d.locationType !== 'delivered' && (!filterBatchId || d.batchId === filterBatchId)
+  );
+  openModal(`
+    <div class="card-title" style="margin-bottom:10px;">🔄 نقل جماعي للأجهزة</div>
+    <label>الوجهة الجديدة</label>
+    <select id="bulkTarget">
+      <option value="me">إرجاعها معي (الورشة)</option>
+      ${state.data.vendors.map(v => `<option value="vendor:${v.id}">نقل إلى محل: ${v.name}</option>`).join('')}
+    </select>
+    <label>اختر الأجهزة المراد نقلها معاً:</label>
+    ${activeDevices.length === 0 ? '<div class="muted">لا توجد أجهزة متاحة للنقل.</div>' :
+      activeDevices.map(d => {
+        const c = state.data.customers.find(x => x.id === d.customerId);
+        return `<label class="checkbox-row">
+          <input type="checkbox" class="bulk-chk" value="${d.id}" ${filterBatchId ? 'checked' : ''} />
+          <div>
+            <span class="device-code-tag">${d.code}</span> <strong>${d.model}</strong>
+            <div class="muted">${c ? c.name : ''}</div>
+          </div>
+        </label>`;
+      }).join('')
+    }
+    <div class="grid-2" style="margin-top:10px;">
+      <button class="btn btn-accent" onclick="confirmBulkMove()">تنفيذ النقل الجماعي</button>
+      <button class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
+    </div>
+  `);
+}
+
+async function confirmBulkMove() {
+  const target = document.getElementById('bulkTarget').value;
+  const checked = Array.from(document.querySelectorAll('.bulk-chk:checked')).map(el => el.value);
+  if (checked.length === 0) return showToast('حدد جهازاً واحداً على الأقل');
+  for (const devId of checked) {
+    const d = state.data.devices.find(x => x.id === devId);
+    if (!d) continue;
+    if (target === 'me') {
+      d.locationType = 'me';
+      d.vendorId = '';
+    } else if (target.startsWith('vendor:')) {
+      d.locationType = 'vendor';
+      d.vendorId = target.split(':')[1];
+      d.movedAt = todayISO();
+    }
+    await dbPut('devices', d);
+  }
+  closeModal();
+  showToast(`تم تحديث موقع ${checked.length} أجهزة`);
+  await reloadAll();
+}
+
+// ================= Photos =================
+async function handleAddDevicePhoto(deviceId, input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  showToast('جاري ضغط وحفظ الصورة...');
+  const compressed = await compressImageFile(file);
+  const d = state.data.devices.find(x => x.id === deviceId);
+  if (d) {
+    d.photos = d.photos || [];
+    d.photos.push(compressed);
+    await dbPut('devices', d);
+    showToast('تم حفظ الصورة');
+    await reloadAll();
+  }
+}
+
+async function deleteDevicePhoto(deviceId, idx) {
+  const d = state.data.devices.find(x => x.id === deviceId);
+  if (d && d.photos) {
+    d.photos.splice(idx, 1);
+    await dbPut('devices', d);
+    showToast('تم حذف الصورة');
+    await reloadAll();
+  }
+}
+
+function previewPhoto(src) {
+  openModal(`
+    <img src="${src}" style="width:100%;border-radius:16px;margin-bottom:12px;" />
+    <button class="btn btn-ghost btn-block" onclick="closeModal()">إغلاق</button>
+  `);
+}
+
+// ================= Reports & Sharing =================
+function shareDevice(deviceId) {
+  const d = state.data.devices.find(x => x.id === deviceId);
+  if (!d) return;
+  const c = state.data.customers.find(x => x.id === d.customerId);
+  const exps = state.data.expenses.filter(e => e.deviceId === d.id);
+  const expText = exps.length ? exps.map(e => `- ${e.description}: ${fmtMoney(e.amount)}`).join('
+') : '- لا توجد مصاريف مسجلة';
+  const text = `بيانات جهاز: ${d.code}
+الموديل: ${d.model} ${d.marker ? '(' + d.marker + ')' : ''}
+العميل: ${c ? c.name : ''}
+المهام/المصاريف:
+${expText}
+الإجمالي: ${fmtMoney(getDeviceExpenseTotal(d.id))}`;
+  smartShare({ title: `جهاز ${d.code}`, text, photos: d.photos || [] });
+}
+
+function shareBatchReport(batchId) {
+  const b = state.data.batches.find(x => x.id === batchId);
+  if (!b) return;
+  const c = state.data.customers.find(x => x.id === b.customerId);
+  const devs = state.data.devices.filter(d => d.batchId === b.id);
+  const lines = devs.map(d => `• ${d.code} (${d.model}) - مصروف: ${fmtMoney(getDeviceExpenseTotal(d.id))}`).join('
+');
+  const text = `تقرير ${b.title}
+العميل: ${c ? c.name : ''}
+عدد الأجهزة: ${devs.length}
+${lines}
+إجمالي مصروف المجموعة: ${fmtMoney(getBatchExpenseTotal(b.id))}`;
+  smartShare({ title: b.title, text });
+}
+
+function shareDeliveryReport(deliveryId) {
+  const dl = state.data.deliveries.find(x => x.id === deliveryId);
+  if (!dl) return;
+  const c = state.data.customers.find(x => x.id === dl.customerId);
+  const devs = state.data.devices.filter(d => d.deliveryId === dl.id);
+  const total = devs.reduce((s, d) => s + getDeviceExpenseTotal(d.id), 0);
+  const lines = devs.map(d => {
+    const b = state.data.batches.find(x => x.id === d.batchId);
+    return `• ${d.code} (${d.model}) [${b ? b.title : ''}] - مصروف: ${fmtMoney(getDeviceExpenseTotal(d.id))}`;
+  }).join('
+');
+  const text = `بيان تسليم أجهزة - بتاريخ ${dl.deliveredAt}
+العميل: ${c ? c.name : ''}
+الأجهزة المُسلّمة (${devs.length}):
+${lines}
+إجمالي مصاريف الأجهزة المسلمة: ${fmtMoney(total)}`;
+  smartShare({ title: 'بيان تسليم أجهزة', text });
+}
+
+function shareCustomerStatement(customerId) {
+  const c = state.data.customers.find(x => x.id === customerId);
+  if (!c) return;
+  const t = getCustomerTotals(c.id);
+  const text = `كشف حساب: ${c.name}
+- إجمالي المبالغ المستلمة: ${fmtMoney(t.received)}
+- إجمالي المصروف الكلي: ${fmtMoney(t.spent)}
+- الرصيد المتبقي: ${fmtMoney(t.balance)}
+- الأجهزة المُسلّمة: ${t.deliveredCount} | قيد العمل: ${t.activeCount}`;
+  smartShare({ title: `كشف حساب ${c.name}`, text });
+}
+
+// ================= Backup Export / Import =================
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `laptop_workshop_backup_${todayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('تم تنزيل ملف النسخة الاحتياطية');
+}
+
+function importBackup(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      for (const s of STORES) {
+        if (Array.isArray(parsed[s])) {
+          for (const item of parsed[s]) {
+            await dbPut(s, item);
+          }
+        }
+      }
+      showToast('تم استيراد البيانات بنجاح');
+      await reloadAll();
+    } catch (err) {
+      showToast('ملف النسخة الاحتياطية غير صالح');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// ================= Start App =================
+initTheme();
+initDB().then(reloadAll);
+</script>
+</body>
+</html>
